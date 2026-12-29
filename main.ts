@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync, writeFileSync } from "fs";
-let name = readdirSync("/input")[0];
-let text = readFileSync("/input/" + name, "utf8");
-writeFileSync("/output/" + name.replace(".in", ".out"), text.replace(/([^\n])([^\n])/gu, "$2$1"));
+import{readdirSync as r,readFileSync as f,writeFileSync as w}from"fs";
+let{MAKEFUN_INPUT_DIR:i="/input",MAKEFUN_OUTPUT_DIR:o="/output"}=process.env,n=r(i)[0];
+w(o+"/"+n.slice(0,-2)+"out",(""+f(i+"/"+n)).replace(/([^\n])([^\n])/gu,"$2$1"));
